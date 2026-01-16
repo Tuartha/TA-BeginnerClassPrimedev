@@ -339,9 +339,21 @@ function showHome() {
 }
 
 function showRandomBlog() {
-  const randomIndex = Math.floor(Math.random() * blogsData.length);
-  const randomBlog = blogsData[randomIndex];
-  showArticleDetail(randomBlog.id);
+    const randomIndex = Math.floor(Math.random() * blogsData.length);
+    const randomBlog = blogsData[randomIndex];
+
+    filteredBlogs = [randomBlog];
+    currentPage = 1;
+    currentCategory = "RANDOM"; 
+    document.querySelectorAll(".category-buttons button").forEach((btn) => {
+        btn.classList.remove("active");
+    });
+
+    renderBlogs();
+    const blogListSection = document.getElementById("blog-list");
+    if (blogListSection) {
+        blogListSection.scrollIntoView({ behavior: "smooth" });
+    }
 }
 
 function toggleMobileMenu() {
