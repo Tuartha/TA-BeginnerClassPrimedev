@@ -93,7 +93,18 @@ document.addEventListener("DOMContentLoaded", () => {
   renderCategories();
   renderBlogs();
   setupSearchListener();
+  checkDeepLink();
 });
+
+function checkDeepLink() {
+    const hash = window.location.hash; // Mengambil #blog-3
+    if (hash && hash.startsWith('#blog-')) {
+        const blogId = parseInt(hash.replace('#blog-', ''));
+        if (blogId) {
+            showArticleDetail(blogId);
+        }
+    }
+}
 
 function renderCategories() {
   const categoryButtons = document.getElementById("category-buttons");
@@ -176,7 +187,6 @@ function renderBlogs() {
                     <div class="card-content">
                         <h2>${blog.title}</h2>
                         <p>${blog.description}</p>
-                        <a href="#" class="read-more" onclick="event.preventDefault()">READ MORE »</a>
                         <div class="card-footer">
                             <span class="date">
                                 <i class="fas fa-calendar"></i> ${blog.date}
@@ -299,21 +309,22 @@ function showArticleDetail(blogId) {
 
 async function shareBlog(blogId) {
     const blog = blogsData.find(b => b.id === blogId);
+    const shareUrl = `${window.location.origin}${window.location.pathname}#blog-${blogId}`;
     const shareData = {
         title: blog.title,
         text: blog.description,
-        url: window.location.origin + window.location.pathname + '#blog-' + blog.id
+        url: shareUrl
     };
 
     try {
         if (navigator.share) {
             await navigator.share(shareData);
         } else {
-            await navigator.clipboard.writeText(shareData.url);
-            alert("Link copied to clipboard!");
+            await navigator.clipboard.writeText(shareUrl);
+            alert("Link artikel berhasil disalin!");
         }
     } catch (err) {
-        console.log("Error sharing:", err);
+        console.log("Gagal berbagi:", err);
     }
 }
 

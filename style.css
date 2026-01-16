@@ -217,12 +217,6 @@ nav {
   line-height: 1.6;
   flex-grow: 1;
 }
-.read-more {
-  color: var(--accent);
-  font-weight: bold;
-  font-size: 0.8rem;
-  margin-top: auto;
-}
 
 .card-footer {
     display: flex;
