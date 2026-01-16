@@ -1,0 +1,101 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link rel="stylesheet" href="style.css">
+        <title>PoyBlog</title>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-code"></i>
+                    <span>PoyBlog</span>
+                </div>
+                <button class="mobile-btn" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#home" onclick="showHome()">Home</a></li>
+                    <li><a href="#blogs" onclick="showHome()">Blog</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#about">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section class="hero" id="home">
+            <h1>Welcome to PoyBlog</h1>
+            <p>Thoroughly exploring technology trends, programming guides, and in-depth analysis to help you on your digital journey.</p>
+            <a href="#blogs" class="btn">Read Our Latest Posts</a>
+        </section>
+
+        <main class="container" id="blogs">
+            <section class="blog-list" id="blog-list">
+                <div class="header-blog">
+                    <div class="search-container">
+                        <input type="text" placeholder="Search..." id="search-input">
+                        <button type="submit" onclick="filterBlogs()">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+        
+                    <button class="random-btn" onclick="showRandomBlog()">
+                        <i class="fas fa-filter"></i>
+                        Random
+                    </button>
+                </div>
+
+                <div class="main-layout">
+                    <div class="blog-grid" id="blog-grid">
+                        <!-- Daftar Blog -->
+                    </div>
+        
+                    <aside class="sidebar">
+                        <h3>TOP CATEGORIES</h3>
+                        <div class="category-buttons" id="category-buttons">
+                            <!-- Category Blog -->
+                        </div>
+                    </aside>
+                </div>
+
+                 <div class="pagination" id="pagination"></div>
+
+            </section>
+
+            <article class="article-detail" id="article-detail">
+                <!-- Detail Blog -->
+            </article>
+        </main>
+
+
+        <section class="about" id="about">
+            <div class="about-content">
+                <div class="about-img">
+                    <img src="img/image.png" alt="Foto Guwa Si Paling Kece">
+                </div>
+                <div class="about-text">
+                    <h2>About Me</h2>
+                    <h3>I Putu Gunartajaya</h3>
+                    <p>Hello! I'm Gunartajaya, a informatics student and tech enthusiast. Here, I just want to share the exciting things I've learned—from coding tutorials to my opinions on the latest tech trends. Think of this blog as my open notebook for anyone to read. Let's learn and grow together in this fast-paced industry!</p>
+                    <div class="social-links">
+                        <a href="https://github.com/Tuartha" title="GitHub" target="_blank">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://www.instagram.com/gun4rtajayaa_/" title="Instagram" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>&copy; 2026 PoyBlog. All rights reserved.</p>
+        </footer>
+
+        <script src="script.js"></script>
+    </body>
+    </html>
